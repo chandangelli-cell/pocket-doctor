@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pocket Doctor AI</title>
+    <!-- CSS Link -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Emojis for Icons -->
+    <style>
+        .icon { font-style: normal; font-size: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- Header -->
+        <div class="header">
+            <h1>Pocket Doctor</h1>
+            <p>Your Health Assistant</p>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            
+            <!-- Home Screen -->
+            <div id="screen-home" class="screen active">
+                <div class="card">
+                    <h2><i class="icon">💊</i> Today's Medicines</h2>
+                    <div id="medicine-list">
+                        <!-- Items injected by JS -->
+                    </div>
+                </div>
+                
+                <div class="card" style="background: linear-gradient(135deg, #10B981, #34D399); color: white;">
+                    <h2 style="color: white;"><i class="icon">💡</i> Daily Tip</h2>
+                    <p style="font-size: 14px;">Drink at least 8 glasses of water today to stay hydrated!</p>
+                </div>
+            </div>
+
+            <!-- Medicines Management Screen -->
+            <div id="screen-medicines" class="screen">
+                <div class="card">
+                    <h2><i class="icon">➕</i> Add New Medicine</h2>
+                    <form id="form-add-med">
+                        <div class="input-group">
+                            <label>Medicine Name</label>
+                            <input type="text" id="med-name" placeholder="e.g. Paracetamol" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Time to take</label>
+                            <input type="time" id="med-time" required>
+                        </div>
+                        <button type="submit" class="btn btn-add">Save Medicine</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Appointments Screen -->
+            <div id="screen-appointments" class="screen">
+                <div class="card">
+                    <h2><i class="icon">📅</i> My Appointments</h2>
+                    <div id="appointment-list">
+                        <!-- Items injected by JS -->
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2><i class="icon">🏥</i> Schedule New</h2>
+                    <form id="form-add-app">
+                        <div class="input-group">
+                            <label>Doctor's Name</label>
+                            <input type="text" id="app-doc" placeholder="e.g. Dr. Roberts" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Date</label>
+                            <input type="date" id="app-date" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Time</label>
+                            <input type="time" id="app-time" required>
+                        </div>
+                        <button type="submit" class="btn btn-add">Schedule</button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Voice Assistant Button -->
+        <div class="voice-wrapper">
+            <button id="voice-btn" class="voice-btn">🎤</button>
+            <div id="voice-status" class="voice-status">Tap to speak</div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <div class="nav-item active" onclick="switchTab('home')">
+                <i class="icon">🏠</i>
+                <span>Home</span>
+            </div>
+            <div class="nav-item" onclick="switchTab('medicines')">
+                <i class="icon">💊</i>
+                <span>Medicines</span>
+            </div>
+            <div class="nav-item" onclick="switchTab('appointments')">
+                <i class="icon">📅</i>
+                <span>Visits</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JS Link -->
+    <script src="app.js"></script>
+</body>
+</html>
